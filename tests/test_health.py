@@ -14,3 +14,9 @@ def test_interior_requires_session() -> None:
     client = TestClient(app)
     response = client.get("/interior/")
     assert response.status_code == 401
+
+
+def test_camara_he_requires_session() -> None:
+    client = TestClient(app)
+    response = client.get("/camara-he/")
+    assert response.status_code == 401

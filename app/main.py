@@ -239,13 +239,8 @@ async def authorize(
     return Response(status_code=204)
 
 
-@app.get("/interior/{asset_path:path}")
-async def interior(
-    asset_path: str,
-    token: str | None = Cookie(default=None, alias=settings.session_cookie),
-) -> Response:
-    await _authorize(token)
-    root = settings.interior_dist.resolve()
+def _protected_asset(root_setting: Path, asset_path: str) -> Response:
+    root = root_setting.resolve()
     relative = asset_path or "index.html"
     target = (root / relative).resolve()
     if root not in target.parents and target != root:
@@ -259,6 +254,24 @@ async def interior(
         else:
             raise HTTPException(status_code=404, detail="Archivo no encontrado")
     return FileResponse(target)
+
+
+@app.get("/interior/{asset_path:path}")
+async def interior(
+    asset_path: str,
+    token: str | None = Cookie(default=None, alias=settings.session_cookie),
+) -> Response:
+    await _authorize(token)
+    return _protected_asset(settings.interior_dist, asset_path)
+
+
+@app.get("/camara-he/{asset_path:path}")
+async def camara_he(
+    asset_path: str,
+    token: str | None = Cookie(default=None, alias=settings.session_cookie),
+) -> Response:
+    await _authorize(token)
+    return _protected_asset(settings.camara_he_dist, asset_path)
 
 
 @app.exception_handler(HTTPException)

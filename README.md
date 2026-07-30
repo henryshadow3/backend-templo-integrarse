@@ -2,7 +2,7 @@
 
 Frontera de autenticación para el Templo Integrarse. Delega identidad,
 verificación de correo, solicitudes y membresías a TURING API; conserva el JWT
-en una cookie HttpOnly y sirve el frontend interior únicamente a miembros
+en una cookie HttpOnly y sirve el recorrido interior y la Cámara He únicamente a miembros
 activos del tenant `integrarse` con rol `Probacionista`.
 
 ## Desarrollo
